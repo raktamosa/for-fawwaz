@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#702b40">
+<title>for fawwaz</title>
+<meta name="description" content="A little journey through the stars, a New Year countdown, and a letter made just for you.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=DM+Sans:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<canvas id="stars" aria-hidden="true"></canvas>
+<header class="site-header">
+  <div class="brand"><span class="brand-star" aria-hidden="true">✳</span><span id="brand-text">yossi &amp; fawwaz</span></div>
+  <nav class="chapter-nav" aria-label="Your four chapters">
+    <button class="nav-dot active" aria-label="Chapter 1: The beginning" aria-current="step" data-page="0"></button>
+    <button class="nav-dot" aria-label="Chapter 2: The countdown" data-page="1" disabled></button>
+    <button class="nav-dot" aria-label="Chapter 3: A little letter" data-page="2" disabled></button>
+    <button class="nav-dot" aria-label="Chapter 4: One question" data-page="3" disabled></button>
+  </nav>
+</header>
+<main class="stage">
+<section class="page active" id="page-0" aria-labelledby="intro-title">
+  <h1 id="intro-title">Meet me at<br><em>midnight.</em></h1>
+  <p class="subtitle" id="intro-subtitle">Fawwaz, I made a little universe for us.<br>There’s something I want you to see.</p>
+  <div class="orb-wrap">
+    <div class="orbit" aria-hidden="true"></div><div class="orbit second" aria-hidden="true"></div>
+    <svg class="progress-ring" viewBox="0 0 192 192" aria-hidden="true"><circle id="hold-progress" cx="96" cy="96" r="92"/></svg>
+    <button class="hold-button" id="hold-button" aria-label="Hold to begin our story">
+      <svg class="heart" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-9-5.6-9-12a5 5 0 0 1 9-3 5 5 0 0 1 9 3c0 6.4-9 12-9 12Z"/></svg>
+      <span id="hold-label" data-done="Here we go">For you</span>
+    </button>
+  </div>
+  <p class="hold-hint" id="hold-hint">Press &amp; hold</p>
+</section>
+<section class="page" id="page-1" aria-labelledby="countdown-title" inert>
+  <h1 id="countdown-title" data-year="" data-done="Happy New Year, Fawwaz.">Almost our<br><em>next chapter.</em></h1>
+  <p class="subtitle" id="countdown-subtitle">Another year is on its way. I’m glad you’re here.</p>
+  <div class="countdown" role="timer" aria-label="Time until the new year">
+    <div class="time-box"><span class="time-value" id="days">00</span><span class="time-unit">Days</span></div>
+    <div class="time-box"><span class="time-value" id="hours">00</span><span class="time-unit">Hours</span></div>
+    <div class="time-box"><span class="time-value" id="minutes">00</span><span class="time-unit">Min</span></div>
+    <div class="time-box"><span class="time-value" id="seconds">00</span><span class="time-unit">Sec</span></div>
+  </div>
+  <button class="primary-button" id="to-letter">I have something for you <span aria-hidden="true">↗</span></button>
+</section>
+<section class="page" id="page-2" aria-labelledby="scratch-title" inert>
+  <h1 id="scratch-title">A little letter,<br><em>just for you.</em></h1>
+  <p class="subtitle" id="scratch-subtitle">Brush the stardust away. I left you something underneath.</p>
+  <div class="scratch-shell" id="scratch-shell">
+    <div class="hidden-letter" id="hidden-letter" aria-hidden="true">
+      <p id="scratch-letter-text">Somewhere in the middle of an ordinary day, you became the person I wanted to tell everything to. I still catch myself reaching for my phone whenever something makes me smile.</p>
+      <div class="signature" id="scratch-signature">You’re usually the reason.</div>
+    </div>
+    <canvas class="scratch-canvas" id="scratch-canvas" tabindex="0" role="button" aria-label="Brush away the stardust to reveal your letter"></canvas>
+  </div>
+  <button class="scratch-fallback" id="reveal-button">Open it</button>
+  <div class="button-row"><button class="primary-button" id="to-question" hidden>There’s one more thing <span aria-hidden="true">↗</span></button></div>
+</section>
+<section class="page final-page" id="page-3" aria-labelledby="final-title" inert>
+  <h1 id="final-title">About the coming year...</h1>
+  <div class="photo-strip" id="photo-strip">
+    <figure class="memory-photo" data-label="Foto 1"><img src="picture/cp1.jfif" alt="Yossi and Fawwaz, photo 1"></figure>
+    <figure class="memory-photo" data-label="Foto 2"><img src="picture/cp2.jfif" alt="Yossi and Fawwaz, photo 2"></figure>
+    <figure class="memory-photo" data-label="Foto 3"><img src="picture/cp3.jfif" alt="Yossi and Fawwaz, photo 3"></figure>
+  </div>
+  <article class="romantic-letter">
+    <svg class="writer" id="writer" viewBox="0 0 100 90" aria-hidden="true">
+      <g class="clock"><circle cx="82" cy="17" r="13"/><path class="hour" d="M82 17v-6"/><path class="minute" d="M82 17v-10"/></g>
+      <path class="wood" d="M12 45v40M12 66h24M34 66v19"/>
+      <path class="ink" d="M46 60h48M88 60v25"/>
+      <circle class="head" cx="29" cy="31" r="8"/>
+      <path class="body" d="M26 43l-3 22h24v19h7"/>
+      <g class="writing"><path class="sheet" d="M52 58h24"/><g class="hand"><path class="body" d="M27 48l13 11 17-3"/><path class="pen" d="M57 56l6-10"/></g></g>
+      <g class="reading"><path class="body" d="M27 48l13 11 11-10"/><path class="page-held" d="M57 25l3 1-9 27-3-1z"/></g>
+    </svg>
+    <p class="greeting" id="greeting">Dear Fawwaz,</p>
+    <div id="final-letter"><p>I don’t know what the coming year will look like. I do know that I’ll probably keep stealing a little of your blanket, even after promising I won’t.</p><p>Being with you has made the most ordinary parts of my day feel different. Sometimes I think about a conversation we had and find myself smiling at the grocery store.</p><p>I’d like to keep getting to know you as we change. When January arrives, I hope you’ll still let me take the spot beside you.</p></div>
+    <div class="signature" id="sender">With love, Yossi</div>
+  </article>
+  <h2 class="question" id="question">Will you stay with me?</h2>
+  <div class="answer-buttons"><button class="primary-button" id="yes-button">Yes, of course <span aria-hidden="true">♡</span></button><button class="outline-button no-button" id="no-button">No</button></div>
+  <p class="answer-hint" id="answer-hint" aria-live="polite" data-hints="Are you sure? I can share the blanket.|I might even let you have the warm side.|That little button is getting shy.|I’ll leave the other answer here."></p>
+</section>
+</main>
+<div class="island" id="island">
+  <button class="island-bar" id="island-toggle" aria-expanded="false" aria-controls="island-body">
+    <span class="bars" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+    <span class="island-title" id="music-title">Midnight melody</span>
+  </button>
+  <div class="island-body" id="island-body" inert>
+    <div class="island-inner">
+      <button class="island-play" id="music-pause" aria-label="Play">▶</button>
+      <input type="range" id="volume" min="0" max="1" step="0.01" value="0.35" aria-label="Volume">
+    </div>
+  </div>
+</div>
+<audio id="song" src="music/lagu 4.mp3" loop preload="auto"></audio>
+<div class="cream-transition" id="cream-transition" hidden><span class="tiny-star" aria-hidden="true">♡</span><h2 id="transition-title">I was hoping you’d say that.</h2><p id="transition-note">Come tell me on Telegram.</p><a id="telegram-link" href="https://t.me/udeputi" target="_top" rel="noopener">Continue to Telegram ↗</a><button class="outline-button" id="return-button" hidden>Stay here a little longer</button></div>
+<script src="script.js"></script>
+</body>
+</html>
