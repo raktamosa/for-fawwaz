@@ -238,3 +238,26 @@ body.travel{overflow:hidden}
 .romantic-letter{padding-right:68px}
 .romantic-letter .writer{top:0;right:3px;width:62px}
 }
+.island .chevron{width:14px;height:14px;flex:none;fill:none;stroke:var(--gold);stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round;transition:transform .35s}
+.island.open .chevron{transform:rotate(180deg)}
+.island.fresh{animation:invite 1.8s ease-out infinite}
+@keyframes invite{0%{box-shadow:0 0 0 0 #bc955ecc}70%,100%{box-shadow:0 0 0 11px #bc955e00}}
+@media(max-width:700px){
+.island{width:190px}
+.island.open{width:min(270px,calc(100vw - 48px))}
+.island .island-play{width:32px;height:32px;font-size:11px}
+.scratch-shell{max-width:280px;margin:20px auto 10px}
+.scratch-shell,.hidden-letter{min-height:190px}
+.hidden-letter{padding:18px}
+.hidden-letter p{font-size:15px;line-height:1.4;margin-bottom:8px}
+.signature{font-size:17px;margin-top:4px}
+.countdown{max-width:290px}
+.time-value{font-size:26px}
+.romantic-letter{max-width:310px;margin:18px auto;padding:16px 56px 16px 16px}
+.romantic-letter p{font-size:14.5px;line-height:1.5;margin-bottom:10px}
+.romantic-letter .writer{width:52px}
+.question{font-size:23px;margin-top:20px}
+.primary-button,.outline-button{min-height:38px;padding:8px 17px;font-size:12px;gap:12px}
+.cream-transition h2{font-size:29px}
+.cream-transition p,.cream-transition a{font-size:12px}
+}
